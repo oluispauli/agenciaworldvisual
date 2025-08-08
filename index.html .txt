@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Agência World Visual</title>
+  <style>
+    /* Reset e base */
+    * {
+      margin: 0; padding: 0; box-sizing: border-box;
+      font-family: 'RBNo3.1', sans-serif, Arial, Helvetica, sans-serif;
+    }
+    body {
+      background: #fff;
+      color: #232323;
+      line-height: 1.6;
+      font-size: 16px;
+    }
+    a {
+      color: #DDDC00;
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+    img.logo {
+      height: 48px;
+    }
+    header {
+      background: #000304;
+      color: white;
+      padding: 20px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    nav {
+      display: flex;
+      gap: 24px;
+    }
+    nav a {
+      font-weight: 600;
+      font-size: 18px;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+    }
+
+    /* Botão hambúrguer mobile */
+    .menu-toggle {
+      display: none;
+      flex-direction: column;
+      cursor: pointer;
+      gap: 5px;
+    }
+    .menu-toggle span {
+      width: 28px;
+      height: 3px;
+      background: #DDDC00;
+      border-radius: 2px;
+      transition: all 0.3s ease;
+    }
+    /* Quando ativo - animação hamburger */
+    .menu-toggle.active span:nth-child(1) {
+      transform: rotate(45deg) translate(5px, 5px);
+    }
+    .menu-toggle.active span:nth-child(2) {
+      opacity: 0;
+    }
+    .menu-toggle.active span:nth-child(3) {
+      transform: rotate(-45deg) translate(6px, -6px);
+    }
+
+    /* Menu mobile */
+    nav.mobile-menu {
+      position: absolute;
+      top: 70px;
+      right: 40px;
+      background: #000304;
+      border-radius: 10px;
+      flex-direction: column;
+      padding: 20px;
+      display: none;
+      width: 200px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+      z-index: 1000;
+    }
+    nav.mobile-menu a {
+      margin-bottom: 16px;
+      color: #DDDC00;
+      font-weight: 700;
+      font-size: 16px;
+    }
+    nav.mobile-menu a:last-child {
+      margin-bottom: 0;
+    }
+    nav.mobile-menu.show {
+      display: flex;
+    }
+
+    main {
+      max-width: 960px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+    .btn-primary {
+      background: #DDDC00;
+      color: #232323;
+      font-weight: 700;
+      padding: 12px 28px;
+      border-radius: 30px;
+      display: inline-block;
+      cursor: pointer;
+      transition: background 0.3s, transform 0.3s;
+      margin-top: 16px;
+      user-select: none;
+    }
+    .btn-primary:hover {
+      background: #b3b200;
+      transform: scale(1.05);
+    }
+    .btn-primary:active {
+      transform: scale(0.95);
+    }
+
+    /* Home Banner */
+    .banner {
+      text-align: center;
+      padding: 80px 20px;
+      background: linear-gradient(135deg, #DDDC00 0%, #6A6900 100%);
+      color: #232323;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgb(0 0 0 / 0.1);
+    }
+    .banner h1 {
+      font-size: 2.8rem;
+      margin-bottom: 12px;
+      font-weight: 900;
+      line-height: 1.2;
+    }
+    .banner p {
+      font-size: 1.2rem;
+      max-width: 600px;
+      margin: 0 auto 24px;
+    }
+
+    /* Seção de Serviços resumidos */
+    .servicos-resumo {
+      margin: 60px 0;
+      display: flex;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .servico-item {
+      background: #F5F5F5;
+      flex: 1 1 280px;
+      padding: 24px;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgb(0 0 0 / 0.05);
+      text-align: center;
+      transition: transform 0.3s ease;
+      cursor: default;
+    }
+    .servico-item:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 8px 18px rgb(0 0 0 / 0.1);
+    }
+    .servico-item h3 {
+      margin-bottom: 16px;
+      color: #3F3F00;
+      font-weight: 700;
+    }
+    .servico-item p {
+      color: #6A6900;
+      font-weight: 500;
+    }
+
+    /* Seção Diferenciais */
+    .diferenciais {
+      background: #232323;
+      color: #DDDC00;
+      padding: 40px 20px;
+      border-radius: 12px;
+      margin-bottom: 60px;
+    }
+    .diferenciais h2 {
+      text-align: center;
+      margin-bottom: 24px;
+      font-weight: 800;
+      font-size: 2rem;
+    }
+    .diferenciais-lista {
+      max-width: 720px;
+      margin: 0 auto;
+      list-style: none;
+      font-size: 1.1rem;
+      line-height: 1.5;
+      padding-left: 20px;
+    }
+    .diferenciais-lista li {
+      margin-bottom: 12px;
+      position: relative;
+      padding-left: 28px;
+    }
+    .diferenciais-lista li::before {
+      content: '✓';
+      position: absolute;
+      left: 0;
+      color: #DDDC00;
+      font-weight: 900;
+    }
+
+    /* Sobre */
+    section#sobre {
+      margin-bottom: 60px;
+    }
+    section#sobre h2 {
+      font-weight: 800;
+      font-size: 2rem;
+      margin-bottom: 24px;
+      color: #232323;
+      text-align: center;
+    }
+    section#sobre p {
+      max-width: 700px;
+      margin: 0 auto;
+      font-size: 1.1rem;
+      color: #3F3F00;
+      line-height: 1.6;
+      text-align: center;
+    }
+
+    /* Serviços detalhados */
+    section#servicos {
+      margin-bottom: 60px;
+    }
+    section#servicos h2 {
+      font-weight: 800;
+      font-size: 2rem;
+      margin-bottom: 24px;
+      color: #232323;
+      text-align: center;
+    }
+    .servicos-detalhe {
+      max-width: 700px;
+      margin: 0 auto;
+    }
+    .servico-detalhe-item {
+      margin-bottom: 28px;
+      background: #F5F5F5;
+      padding: 24px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgb(0 0 0 / 0.05);
+    }
+    .servico-detalhe-item h3 {
+      color: #3F3F00;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .servico-detalhe-item p {
+      color: #6A6900;
+      line-height: 1.5;
+    }
+
+    /* Contato */
+    section#contato {
+      background: #DDDC00;
+      padding: 40px 20px;
+      border-radius: 12px;
+      max-width: 720px;
+      margin: 0 auto 80px;
+      color: #232323;
+    }
+    section#contato h2 {
+      text-align: center;
+      margin-bottom: 24px;
+      font-weight: 900;
+    }
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    input, textarea, select {
+      padding: 12px 16px;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-family: inherit;
+      resize: vertical;
+    }
+    input:focus, textarea:focus, select:focus {
+      outline: 3px solid #6A6900;
+      background: #fff;
+    }
+    button[type="submit"] {
+      background: #3F3F00;
+      color: #DDDC00;
+      font-weight: 700;
+      border: none;
+      padding: 14px 0;
+      border-radius: 30px;
+      cursor: pointer;
+      font-size: 1.1rem;
+      transition: background 0.3s;
+    }
+    button[type="submit"]:hover {
+      background: #232300;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      font-size: 0.9rem;
+      padding: 24px 20px;
+      color: #6A6900;
+      border-top: 1px solid #ddd;
+      margin-top: 80px;
+    }
+
+    /* Responsivo */
+    @media (max-width: 720px) {
+      nav {
+        display: none;
+      }
+      .menu-toggle {
+        display: flex;
+      }
+      main {
+        margin: 20px auto;
+      }
+      .servicos-resumo {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <img src="/mnt/data/Ativo 1-8.png" alt="Logo Agência World Visual" class="logo" />
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#sobre">Sobre</a>
+    <a href="#servicos">Serviços</a>
+    <a href="#contato">Contato</a>
+  </nav>
+  <div class="menu-toggle" id="menuToggle" aria-label="Abrir menu" role="button" tabindex="0">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+  <nav class="mobile-menu" id="mobileMenu" aria-label="Menu mobile">
+    <a href="#home" onclick="toggleMenu()">Home</a>
+    <a href="#sobre" onclick="toggleMenu()">Sobre</a>
+    <a href="#servicos" onclick="toggleMenu()">Serviços</a>
+    <a href="#contato" onclick="toggleMenu()">Contato</a>
+  </nav>
+</header>
+
+<main>
+
+  <section id="home" class="banner">
+    <h1>Transformamos suas ideias em vídeos e designs que convertem</h1>
+    <p>Especializados em edição de vídeo, design e web design para infoprodutores.</p>
+    <a href="#contato" class="btn-primary">Fale com a gente</a>
+  </section>
+
+  <section class="servicos-resumo" aria-label="Serviços resumidos">
+    <article class="servico-item">
+      <h3>Edição de Vídeo</h3>
+      <p>Cortes, motion graphics e vídeos otimizados para lançamentos que vendem.</p>
+    </article>
+    <article class="servico-item">
+      <h3>Design</h3>
+      <p>Identidade visual, artes para redes e materiais estratégicos para seu lançamento.</p>
+    </article>
+    <article class="servico-item">
+      <h3>Web Design</h3>
+      <p>Páginas de vendas, sites institucionais e landing pages otimizadas para conversão.</p>
+    </article>
+  </section>
+
+  <section class="diferenciais" aria-label="Diferenciais da Agência World Visual">
+    <h2>Por que escolher a AWV?</h2>
+    <ul class="diferenciais-lista">
+      <li>Entrega rápida e comprometida com seus prazos.</li>
+      <li>Qualidade premium para destacar seu lançamento no mercado.</li>
+      <li>Equipe especializada em infoprodutores e mercado digital.</li>
+      <li>Atendimento personalizado para entender suas necessidades.</li>
+      <li>Parcerias duradouras e foco no seu sucesso.</li>
+    </ul>
+  </section>
+
+  <section id="sobre" aria-label="Sobre a Agência World Visual">
+    <h2>Sobre a AWV</h2>
+    <p>Na AWV, somos apaixonados por transformar ideias em experiências visuais que conectam e convertem. Especializados em edição de vídeo, design e web design para infoprodutores, entregamos soluções criativas com agilidade e qualidade premium.</p>
+    <p>Nosso compromisso é entregar resultados que potencializam o sucesso do seu lançamento, sempre com atendimento personalizado e uma equipe que entende a fundo as necessidades do mercado digital.</p>
+    <p>Buscamos parcerias duradouras, elevando continuamente os padrões de serviço para fazer do seu projeto um momento único e memorável.</p>
+  </section>
+
+  <section id="servicos" aria-label="Serviços detalhados">
+    <h2>Nossos Serviços</h2>
+    <div class="servicos-detalhe">
+      <article class="servico-detalhe-item">
+        <h3>Edição de Vídeo</h3>
+        <p>Vídeos otimizados para lançamentos digitais: cortes estratégicos, motion graphics, storytelling e produção que gera conversão.</p>
+      </article>
+      <article class="servico-detalhe-item">
+        <h3>Design</h3>
+        <p>Criação de identidade visual, artes para redes sociais, e materiais para deixar seu lançamento com a cara do seu público e destacar sua marca.</p>
+      </article>
+      <article class="servico-detalhe-item">
+        <h3>Web Design</h3>
+        <p>Desenvolvimento de páginas de vendas, sites institucionais e landing pages com foco em experiência do usuário e alta conversão.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="contato" aria-label="Contato AWV">
+    <h2>Fale com a gente</h2>
+    <form action="https://formsubmit.co/seuemail@exemplo.com" method="POST">
+      <input type="text" name="nome" placeholder="Seu nome" required />
+      <input type="email" name="email" placeholder="Seu melhor e-mail" required />
+      <select name="servico" required>
+        <option value="" disabled selected>Serviço de interesse</option>
+        <option value="edicao-video">Edição de Vídeo</option>
+        <option value="design">Design</option>
+        <option value="web-design">Web Design</option>
+      </select>
+      <textarea name="mensagem" rows="4" placeholder="Conte-nos seu projeto" required></textarea>
+      <button type="submit">Enviar mensagem</button>
+    </form>
+  </section>
+
+</main>
+
+<footer>
+  &copy; 2025 Agência World Visual - Todos os direitos reservados
+</footer>
+
+<script>
+  const menuToggle = document.getElementById('menuToggle');
+  const mobileMenu = document.getElementById('mobileMenu');
+
+  function toggleMenu() {
+    menuToggle.classList.toggle('active');
+    mobileMenu.classList.toggle('show');
+  }
+
+  menuToggle.addEventListener('click', toggleMenu);
+
+  // Acessibilidade: abrir menu com tecla Enter ou Space
+  menuToggle.addEventListener('keydown', e => {
+    if(e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      toggleMenu();
+    }
+  });
+</script>
+
+</body>
+</html>
